@@ -2,6 +2,7 @@ package com.collabboard.board_service.controller;
 
 import com.collabboard.board_service.dto.BoardResponseDTO;
 import com.collabboard.board_service.dto.CreateBoardRequestDTO;
+import com.collabboard.board_service.dto.UpdateBoardRequestDTO;
 import com.collabboard.board_service.entity.Board;
 import com.collabboard.board_service.service.BoardService;
 import lombok.RequiredArgsConstructor;
@@ -60,6 +61,26 @@ public class BoardController {
             @RequestHeader("X-User-Id") Long ownerId
     ) {
         boardService.deleteBoard(boardId, ownerId);
+    }
+
+    @PutMapping("/{id}")
+    public BoardResponseDTO updateBoard(
+            @PathVariable Long id,
+            @RequestBody UpdateBoardRequestDTO request,
+            @RequestHeader("X-User-Id") Long userId
+    ) {
+
+        Board board = boardService.updateBoard(
+                id,
+                userId,
+                request.getName()
+        );
+
+        return new BoardResponseDTO(
+                board.getId(),
+                board.getName(),
+                board.getOwnerId()
+        );
     }
 
 }

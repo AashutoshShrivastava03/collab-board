@@ -45,4 +45,14 @@ public class BoardService {
         Board board = getBoardForOwner(boardId, ownerId);
         boardRepository.delete(board);
     }
+
+    // 🔐 AUTHORIZATION: UPDATE BOARD (OWNER ONLY)
+    public Board updateBoard(Long boardId, Long ownerId, String newName) {
+
+        Board board = getBoardForOwner(boardId, ownerId);
+
+        board.setName(newName);
+
+        return boardRepository.save(board);
+    }
 }
